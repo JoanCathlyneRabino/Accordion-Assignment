@@ -110,6 +110,49 @@
        </div>
      </div>
    </div>
+
+   <script>
+     const headers = document.querySelectorAll(".accordion-header");
+     const expandBtn = document.querySelector(".expand-btn");
+     let expanded = false; 
+
+     headers.forEach(header => {
+       header.addEventListener("click", () => {
+         const item = header.parentElement;
+         const content = item.querySelector(".accordion-content");
+
+         if (item.classList.contains("active")) {
+           content.style.maxHeight = "0";
+           item.classList.remove("active");
+         } else {
+           content.style.maxHeight = "81px";
+           item.classList.add("active");
+         }
+       });
+     });
+
+     expandBtn.addEventListener("click", () => {
+       const items = document.querySelectorAll(".accordion-item");
+
+       if (!expanded) {
+         items.forEach(item => {
+           const content = item.querySelector(".accordion-content");
+           content.style.maxHeight = "81px";
+           item.classList.add("active");
+         });
+         expandBtn.textContent = "Collapse All";
+         expanded = true;
+       } else {
+         items.forEach(item => {
+           const content = item.querySelector(".accordion-content");
+           content.style.maxHeight = "0";
+           item.classList.remove("active");
+         });
+         expandBtn.textContent = "Expand All";
+         expanded = false;
+       }
+     });
+   </script>
  </body>
 </html>
 
